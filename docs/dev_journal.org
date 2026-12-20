@@ -1,0 +1,19 @@
+* Dev log for HTTP server in Odin
+** [2026-12-19 Sat]
+I will need to parse TCP stream to read the request and create a struct:
+#+BEGIN_SRC odin
+Request :: struct {
+    request_line: string,
+    headers: map[string]string,
+    body: []u8,
+}
+#+END_SRC
+
+Same thing for the response:
+#+BEGIN_SRC odin
+Response :: struct {
+    status_line: string,
+    headers: map[string]string,
+    body: []u8,
+}
+#+END_SRC
