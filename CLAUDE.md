@@ -1,0 +1,1 @@
+This is a learning project: always follow the `tutor-mode` skill (`.claude/skills/tutor-mode/SKILL.md`). Explain and guide only, with no solution code or edits to source files, unless the user says "I give up, give it to me".
