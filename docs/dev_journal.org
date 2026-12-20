@@ -17,3 +17,25 @@ Response :: struct {
     body: []u8,
 }
 #+END_SRC
+
+*** On the design
+The server will read the stream of bytes as they arrive and will keep track of what
+part of the request we are working on, a state machine. The larger loop will listen
+for the stream and pass it to the current parser in use.
+
+As for memory management per request the approach will be an arena per request,
+simplifying the onwership of the memory and freeing after the response has been
+sent. Some structs will have to be pointers so that their state can be updated
+within the loop.
+
+#+BEGIN_SRC pseudocode
+WHILE connection is open
+  READ bytes stream
+  PARSE bytes
+  IF current_part is done
+    update struct
+    move state to next part
+
+BUILD response (its own can of worms)
+SEND response
+#+END_SRC
