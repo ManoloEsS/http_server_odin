@@ -30,18 +30,22 @@ main :: proc() {
 			fmt.println("Failed to accept TCP connection")
 			continue
 		}
-		fmt.printfln("Request source: %v, port: %d", source.address, source.port)
-		thread.create_and_start_with_poly_data(cli, handle_msg)
+		fmt.printfln(
+			"Request source: %v, port: %d",
+			source.address,
+			source.port,
+		)
+		thread.create_and_start_with_poly_data(cli, handle_conn)
 	}
 
 	net.close(sock)
 	fmt.println("Closed socket")
 }
 
-handle_msg :: proc(sock: net.TCP_Socket) {
+handle_conn :: proc(client_conn: net.TCP_Socket) {
 	buffer: [256]u8
 	for {
-		bytes_recv, err_recv := net.recv_tcp(sock, buffer[:])
+		bytes_recv, err_recv := net.recv_tcp(client_conn, buffer[:])
 		if err_recv != nil {
 			fmt.println("Failed to receive data")
 		}
@@ -52,9 +56,13 @@ handle_msg :: proc(sock: net.TCP_Socket) {
 			fmt.println("Disconnecting client")
 			break
 		}
-		fmt.printfln("Server received [ %d bytes ]: %s", len(received), received)
+		fmt.printfln(
+			"Server received [ %d bytes ]: %s",
+			len(received),
+			received,
+		)
 
-		bytes_sent, err_send := net.send_tcp(sock, received)
+		bytes_sent, err_send := net.send_tcp(client_conn, received)
 		if err_send != nil {
 			fmt.println("Failed to send data")
 		}
@@ -63,7 +71,7 @@ handle_msg :: proc(sock: net.TCP_Socket) {
 
 		fmt.printfln("Server sent [ %d bytes ]: %s", len(sent), sent)
 	}
-	net.close(sock)
+	net.close(client_conn)
 }
 
 is_empty :: proc(bytes: []u8) -> bool {

@@ -14,8 +14,8 @@ test_parse_request_line :: proc(t: ^testing.T) {
 
 	test_cases := []Test_Case {
 		{
-			name = "Successful parsing of request line\r\n",
-			input = "GET /test/path HTTP/1.1",
+			name = "Successful parsing of request line",
+			input = "GET /test/path HTTP/1.1\r\n",
 			expected = req.Request_Line {
 				method  = "GET",
 				path    = "/test/path",
